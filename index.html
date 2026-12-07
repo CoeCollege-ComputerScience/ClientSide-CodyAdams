@@ -1,56 +1,46 @@
-<!--
-You have been asked to build the client-side for a Campus Club Event Finder. In this activity,
-you will create an interface to help students interact (identify, sort, filter and summarize)
-ad variety of campus events, including club meetings, workshops, and social gatherings. This
-will give you a chance to demonstrate your ability to
-• Represent and manipulate data in the web ecosystem
-• Organize and style a display
-• Integrate interactive functionality to allow client-side user interactions
--->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Campus Club Finder</title>
-    <script src="index.js" defer ></script>
+    <title>Campus Club Event Finder</title>
+
     <link rel="stylesheet" href="index.css">
+    <script src="index.js" defer></script>
 </head>
+
 <body>
 
-<section id="main">
-    <h1>Welcome to the most immersive table experience.</h1>
+<header>
+    <h1>Campus Club Event Finder</h1>
+    <p>Discover events happening around campus.</p>
+</header>
 
-    <p>The assignment will focus you on specific skills to support these abilities, but you will have a lot of flexibility (and
-        creativity) when it comes to manifesting a solution. You should view this work as an early draft or “proof-of-concept” that you could later revise or refactor into a more concrete design specification.
-        The data is expected to come to your page in a JSON format, but nobody really knows what the data looks like
-        yet! That means you need to imagine (create your own) fields and structure for how the data about the campus
-        events might come in. Certainly you would want to consider the basics: (Name, Organization, Time), but you will
-        also want some additional fields like (Category, Audience, Cost, How many people have RSVPed, etc). It is up to
-        you to select data that demonstrates what you are capable of.</p>
-</section>
+<main>
 
-<h1 id="tableTitle">Campus Club Finder</h1>
+    <section id="filters">
+        <h2>Find an Event</h2>
 
-<div>
-    <table class="eventTable">
+        <input type="text" id="search"
+               placeholder="Search events...">
 
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Organization</th>
-            <th>Time</th>
-            <th>Cost</th>
-        </tr>
-        </thead>
+        <select id="sort">
+            <option value="date">Date</option>
+            <option value="name">Name</option>
+            <option value="cost">Cost</option>
+        </select>
+    </section>
 
-        <tbody id="eventBody">
+    <section id="events">
+        <h2>Campus Events</h2>
 
-        </tbody>
+        <div id="event-list"></div>
+    </section>
 
-    </table>
-</div>
+</main>
+
+<footer>
+    <p>Campus Club Event Finder</p>
+</footer>
 
 </body>
 </html>

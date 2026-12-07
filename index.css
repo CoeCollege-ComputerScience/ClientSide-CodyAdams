@@ -1,49 +1,264 @@
-/*
-You have been asked to build the client-side for a Campus Club Event Finder. In this activity, you will create an
-interface to help students interact (identify, sort, filter and summarize) ad variety of campus events, including club
-meetings, workshops, and social gatherings. This will give you a chance to demonstrate your ability to
-• Represent and manipulate data in the web ecosystem
- • Organize and style a display
- • Integrate interactive functionality to allow client-side user interactions
- */
+/* -------------------------
+   General Page Styling
+------------------------- */
+
+* {
+    box-sizing: border-box;
+}
 
 body {
-    background-color: #fa6495;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f5f5;
+    color: #333333;
 }
 
-#main {
-    padding: 50px;
-    border: 10px #880011;
-    border-radius: 20px;
+
+/* -------------------------
+   Header
+------------------------- */
+
+.siteHeader {
+    background-color: #880011;
+    color: white;
+    padding: 35px 20px;
 }
 
-#tableTitle {
-    text-align: center;
+.headerContent {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.siteHeader h1 {
+    margin: 0 0 8px 0;
+    font-size: 32px;
+}
+
+.siteHeader p {
+    margin: 0;
+    color: #f3d6d9;
+}
+
+
+/* -------------------------
+   Main Content
+------------------------- */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+
+/* -------------------------
+   Welcome Section
+------------------------- */
+
+.welcomeSection {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 25px;
+
+    border-radius: 10px;
+
+    border-left: 6px solid #D3902F;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.welcomeSection h2 {
+    margin-top: 0;
+    color: #880011;
+}
+
+.welcomeSection p {
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+
+/* -------------------------
+   Search / Filter Area
+------------------------- */
+
+.filterSection {
+    background-color: white;
+
+    display: flex;
+    gap: 20px;
+
+    align-items: end;
+
+    padding: 20px;
+
+    margin-bottom: 25px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.searchBox {
+    flex: 2;
+}
+
+.filterBox {
+    flex: 1;
+}
+
+.filterSection label {
+    display: block;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+
+    color: #880011;
+}
+
+.filterSection input,
+.filterSection select {
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid #cccccc;
+
+    border-radius: 5px;
+
+    font-size: 15px;
+}
+
+.filterSection input:focus,
+.filterSection select:focus {
+    outline: none;
+    border-color: #880011;
+}
+
+
+/* -------------------------
+   Event Section
+------------------------- */
+
+.eventsSection {
+    background-color: white;
+
+    padding: 25px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.sectionHeader {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.sectionHeader h2 {
+    margin: 0;
+    color: #880011;
+}
+
+.sectionHeader p {
+    margin: 5px 0 0 0;
+    color: #666666;
+}
+
+
+/* -------------------------
+   Table
+------------------------- */
+
+.tableContainer {
+    width: 100%;
+    overflow-x: auto;
 }
 
 .eventTable {
-    width: 80%;
-    margin: auto;
+    width: 100%;
+
     border-collapse: collapse;
+
+    background-color: white;
 }
 
-th {
-    color: white;
+.eventTable th {
     background-color: #880011;
-    padding: 12px;
-}
-
-td {
-    padding: 8px;
-    border: 1px solid #880011;
-}
-
-tr:nth-child(even) {
     color: white;
-    background-color: #880011;
+
+    text-align: left;
+
+    padding: 15px;
 }
 
-tr:hover {
-    background-color: #D3902F;
+.eventTable td {
+    padding: 15px;
+
+    border-bottom: 1px solid #dddddd;
+}
+
+
+/* Alternate row colors */
+
+.eventTable tbody tr:nth-child(even) {
+    background-color: #f8f8f8;
+}
+
+
+/* Hover effect */
+
+.eventTable tbody tr:hover {
+    background-color: #fff0d9;
+    cursor: pointer;
+}
+
+
+/* -------------------------
+   Footer
+------------------------- */
+
+footer {
+    margin-top: 50px;
+
+    background-color: #333333;
+
     color: white;
+
+    text-align: center;
+
+    padding: 20px;
+}
+
+
+/* -------------------------
+   Mobile Layout
+------------------------- */
+
+@media (max-width: 700px) {
+
+    .filterSection {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .siteHeader h1 {
+        font-size: 26px;
+    }
+
+    main {
+        width: 95%;
+    }
+
+    .eventsSection {
+        padding: 15px;
+    }
+
 }
